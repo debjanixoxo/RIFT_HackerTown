@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseMesh · Team RIFT | Self-Healing Water-Pipe Sensor Mesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-emerald"></div>
+    <div class="orb orb-terracotta"></div>
+    <div class="orb orb-teal"></div>
+    <div class="orb orb-slate"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <header class="glass-nav-wrap">
+    <nav class="glass-nav" aria-label="Primary navigation">
+      <a href="#hero" class="brand-pill">
+        <span class="brand-dot"></span>
+        <span class="brand-name">PulseMesh</span>
+        <span class="brand-tag">RIFT · PS3</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#simulator" class="nav-link active" data-section="simulator">Live Simulator</a>
+        <a href="#problem" class="nav-link" data-section="problem">Problem</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Architecture</a>
+        <a href="#tradeoffs" class="nav-link" data-section="tradeoffs">Originality</a>
+        <a href="#scenarios" class="nav-link" data-section="scenarios">Failure Cases</a>
+        <a href="#roadmap" class="nav-link" data-section="roadmap">24h Plan & Team</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="glass-btn glass-btn-sm" id="btnResetTop" title="Reset 300-node mesh">
+          <span class="btn-icon">↺</span> Reset Mesh
+        </button>
+        <a href="#simulator" class="glass-btn glass-btn-accent glass-btn-sm">
+          Launch MRI Demo
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section id="hero" class="hero-section">
+      <div class="hero-top-meta">
+        <span class="eyebrow-pill">HACKER TOWN · IEEE WEEK 2026 · ROUND 1</span>
+        <span class="eyebrow-pill eyebrow-emerald">TRACK 1 · EMBEDDED</span>
+        <span class="eyebrow-pill eyebrow-amber">BMS COLLEGE OF ENGINEERING</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="glass-panel hero-main-card">
+          <div class="glass-specular"></div>
+          <p class="section-kicker">PS3: SELF-HEALING MESH · TEAM RIFT</p>
+          <h1 class="hero-title">
+            Keep a city water-pipe sensor mesh routing around dying nodes
+            <span class="accent-serif">without draining batteries.</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>PulseMesh</strong> combines <em>Dual-Parent Battery-Weighted Gradient Routing</em>,
+            4-byte <em>Dying-Gasp Pre-Handoffs</em>, and the spectral <em>Mesh Resilience Index (MRI)</em>
+            to keep 300 underground acoustic &amp; pressure sensors resilient across 4 city wards while
+            exposing hidden single-bridge bottlenecks.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#simulator" class="glass-btn glass-btn-accent">
+              Open Live 300-Node Simulator →
+            </a>
+            <button class="glass-btn" id="btnHeroCompare">
+              Run Node-Kill Stress Demo
+            </button>
+          </div>
+
+          <div class="hero-kpi-strip">
+            <div class="kpi-chip">
+              <span class="kpi-val">300</span>
+              <span class="kpi-lbl">Pipe Sensors</span>
+            </div>
+            <div class="kpi-chip">
+              <span class="kpi-val">4 Wards</span>
+              <span class="kpi-lbl">4 Edge Gateways</span>
+            </div>
+            <div class="kpi-chip">
+              <span class="kpi-val">60s</span>
+              <span class="kpi-lbl">Telemetry Cycle</span>
+            </div>
+            <div class="kpi-chip">
+              <span class="kpi-val">12 mo</span>
+              <span class="kpi-lbl">Battery Target</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="glass-panel hero-side-card">
+          <div class="glass-specular"></div>
+          <div class="side-card-header">
+            <span class="kicker-dot"></span>
+            <span>LIVE SYSTEM SNAPSHOT</span>
+          </div>
+          <div class="mini-telemetry-grid">
+            <div class="mini-metric">
+              <span class="mini-label">PulseMesh MRI</span>
+              <span class="mini-value text-emerald" id="heroMriPulse">0.94</span>
+              <span class="mini-sub">vs Standard RPL: <strong id="heroMriRpl">0.91</strong></span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-label">Fiedler Connectivity λ₂</span>
+              <span class="mini-value" id="heroLambdaPulse">0.184</span>
+              <span class="mini-sub">Spectral graph health</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-label">Active Sensors</span>
+              <span class="mini-value" id="heroAliveCount">300 / 300</span>
+              <span class="mini-sub" id="heroStateBadge">Nominal · 4 Wards Linked</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-label">Submission Team</span>
+              <span class="mini-value">RIFT</span>
+              <span class="mini-sub">4 First-Year Engineers · BMSCE</span>
+            </div>
+          </div>
+          <div class="one-sentence-glass">
+            <span class="one-sentence-tag">IN ONE SENTENCE</span>
+            <p>
+              Keep a city water-pipe sensor mesh routing around dying nodes without draining batteries,
+              while quantifying true structural resilience.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="simulator" class="sim-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">INTERACTIVE DEMO · MUST SURVIVE FOR DEMO</p>
+          <h2 class="section-title">PulseMesh vs. Standard RPL — Live 300-Node MRI Console</h2>
+        </div>
+        <div class="sim-header-actions">
+          <div class="segmented-glass" role="tablist" aria-label="Protocol View Mode">
+            <button class="seg-btn active" data-mode="pulsemesh">PulseMesh (Dual-Parent)</button>
+            <button class="seg-btn" data-mode="rpl">Standard RPL Baseline</button>
+            <button class="seg-btn" data-mode="split">Side-by-Side Diff</button>
+          </div>
+          <button class="glass-btn glass-btn-sm" id="btnPlayPause">❚❚ Pause Tick</button>
+        </div>
+      </div>
+
+      <div class="glass-panel control-dock">
+        <div class="glass-specular"></div>
+        <div class="dock-group">
+          <span class="dock-label">FAULT INJECTORS (PAGE 4)</span>
+          <div class="dock-buttons">
+            <button class="glass-btn glass-btn-warn glass-btn-sm" id="btnFaultBattery" title="Drop relay cluster SoC below 10% to trigger Dying-Gasp pre-handoff">
+              ⚡ Relay Battery &lt;10%
+            </button>
+            <button class="glass-btn glass-btn-danger glass-btn-sm" id="btnFaultFlood" title="Kill a 15-node correlated cluster from a pipe burst">
+              🌊 Flood Kills 15-Node Cluster
+            </button>
+            <button class="glass-btn glass-btn-danger glass-btn-sm" id="btnFaultBridge" title="Partition a ward by killing its inter-ward bridge node">
+              🌉 Kill Ward Bridge Node
+            </button>
+            <button class="glass-btn glass-btn-sm" id="btnRestoreAll">
+              ✨ Heal / Reset Grid
+            </button>
+          </div>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group dock-slider-group">
+          <div class="slider-header">
+            <span class="dock-label">0–40% NODE-KILL STRESS TEST</span>
+            <span class="mono-pill" id="killPctLabel">0% Killed (0 nodes)</span>
+          </div>
+          <input type="range" id="killSlider" min="0" max="40" step="1" value="0" aria-label="Node kill percentage" />
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group">
+          <span class="dock-label">CLICK ACTION ON GRAPH</span>
+          <div class="segmented-glass segmented-sm" id="clickActionGroup">
+            <button class="seg-btn active" data-click="inspect">Inspect</button>
+            <button class="seg-btn" data-click="kill">Kill Node</button>
+            <button class="seg-btn" data-click="drain">Drain &lt;10%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-workspace">
+        <div class="glass-panel sim-canvas-panel">
+          <div class="glass-specular"></div>
+          <div class="canvas-topbar">
+            <div class="canvas-legend">
+              <span class="legend-item"><i class="dot dot-gw"></i>Edge Gateway (4)</span>
+              <span class="legend-item"><i class="dot dot-node"></i>Healthy Sensor</span>
+              <span class="legend-item"><i class="dot dot-dying"></i>Dying-Gasp (&lt;10%)</span>
+              <span class="legend-item"><i class="dot dot-dead"></i>Dead / Flooded</span>
+              <span class="legend-item"><i class="dot dot-buf"></i>Buffered / Partitioned</span>
+              <span class="legend-item"><i class="line-primary"></i>Primary</span>
+              <span class="legend-item"><i class="line-standby"></i>Standby</span>
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleStandbyLinks" checked />
+              <span>Show Standby Parents</span>
+            </label>
+          </div>
+
+          <div class="canvas-stage" id="canvasStage">
+            <canvas id="meshCanvas"></canvas>
+            <div class="ward-watermarks" aria-hidden="true">
+              <span class="ward-label wl-1">WARD 1 · NORTH</span>
+              <span class="ward-label wl-2">WARD 2 · EAST</span>
+              <span class="ward-label wl-3">WARD 3 · WEST</span>
+              <span class="ward-label wl-4">WARD 4 · SOUTH</span>
+            </div>
+          </div>
+
+          <div class="glass-inspector-bar" id="nodeInspector">
+            <div class="inspector-head">
+              <span class="mono-badge" id="inspId">N-000</span>
+              <span class="status-pill" id="inspStatus">ACTIVE</span>
+            </div>
+            <div class="inspector-grid">
+              <div><span>Ward</span><strong id="inspWard">Ward 1</strong></div>
+              <div><span>Battery SoC</span><strong id="inspSoc">94%</strong></div>
+              <div><span>Primary Parent</span><strong id="inspPri">GW-1</strong></div>
+              <div><span>Standby Parent</span><strong id="inspStd">N-014</strong></div>
+              <div><span>Link ETX</span><strong id="inspEtx">1.12</strong></div>
+              <div><span>Role</span><strong id="inspRole">Relay</strong></div>
+            </div>
+            <div class="inspector-actions">
+              <button class="glass-btn glass-btn-xs" id="btnInspDrain">Drain &lt;10%</button>
+              <button class="glass-btn glass-btn-xs glass-btn-danger" id="btnInspKill">Toggle Kill</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-telemetry-col">
+          <!-- Side-by-Side Comparison Cards -->
+          <div class="glass-panel telemetry-card">
+            <div class="glass-specular"></div>
+            <div class="card-title-row">
+              <h3>Live MRI Comparison</h3>
+              <span class="live-pulse-tag"><i class="pulse-dot"></i> WS API · 1Hz</span>
+            </div>
+
+            <div class="compare-table">
+              <div class="compare-head">
+                <span>Metric</span>
+                <span class="col-pm">PulseMesh</span>
+                <span class="col-rpl">Std RPL</span>
+              </div>
+              <div class="compare-row highlight-row">
+                <span>MRI Score</span>
+                <strong class="col-pm" id="mriPm">0.94</strong>
+                <strong class="col-rpl" id="mriRpl">0.91</strong>
+              </div>
+              <div class="compare-row">
+                <span>PDR (Delivery)</span>
+                <strong class="col-pm" id="pdrPm">99.7%</strong>
+                <strong class="col-rpl" id="pdrRpl">98.4%</strong>
+              </div>
+              <div class="compare-row">
+                <span>Fiedler λ₂</span>
+                <strong class="col-pm" id="lamPm">0.184</strong>
+                <strong class="col-rpl" id="lamRpl">0.162</strong>
+              </div>
+              <div class="compare-row">
+                <span>Recovery Time</span>
+                <strong class="col-pm" id="recPm">42 ms</strong>
+                <strong class="col-rpl" id="recRpl">1,480 ms</strong>
+              </div>
+              <div class="compare-row">
+                <span>Ctrl Overhead</span>
+                <strong class="col-pm" id="ovhPm">1.2 pkt/m</strong>
+                <strong class="col-rpl" id="ovhRpl">4.8 pkt/m</strong>
+              </div>
+              <div class="compare-row">
+                <span>Est. Battery Life</span>
+                <strong class="col-pm" id="batPm">13.4 mo</strong>
+                <strong class="col-rpl" id="batRpl">9.1 mo</strong>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart-head">
+                <span>MRI Resilience Trajectory (PulseMesh vs Standard RPL)</span>
+                <span class="chart-legend-mini">
+                  <i class="swatch-pm"></i>PulseMesh
+                  <i class="swatch-rpl"></i>Std RPL
+                </span>
+              </div>
+              <canvas id="mriChart" height="130"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-panel console-card">
+            <div class="glass-specular"></div>
+            <div class="card-title-row">
+              <h3>MRI Console · Live Health Alerts</h3>
+              <button class="glass-btn glass-btn-xs" id="btnClearLog">Clear</button>
+            </div>
+            <div class="alert-feed" id="alertFeed" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="content-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">01 · YOUR READING OF THE PROBLEM</p>
+          <h2 class="section-title">Why Standard Water-Pipe Meshes Collapse Under Real Faults</h2>
+        </div>
+      </div>
+
+      <div class="problem-grid">
+        <div class="glass-panel submission-card">
+          <div class="glass-specular"></div>
+          <span class="panel-label">SUBMISSION DETAILS</span>
+          <dl class="detail-list">
+            <div><dt>Team Name</dt><dd>RIFT</dd></div>
+            <div><dt>Track</dt><dd>Track 1 · Embedded</dd></div>
+            <div><dt>Problem</dt><dd class="text-amber">PS3: Self-Healing Mesh</dd></div>
+            <div><dt>College</dt><dd>BMS College of Engineering</dd></div>
+          </dl>
+          <div class="sentence-callout">
+            <span>CORE MISSION</span>
+            <p>
+              Keep a city water-pipe sensor mesh routing around dying nodes without draining batteries,
+              while quantifying true structural resilience.
+            </p>
+          </div>
+        </div>
+
+        <div class="hard-parts-grid">
+          <article class="glass-panel hard-card">
+            <div class="glass-specular"></div>
+            <span class="hard-num">01</span>
+            <h3>Reactive Broadcast Storms</h3>
+            <p>Standard rerouting floods control packets after failure, burning scarce wireless airtime and colliding across dense pipe corridors.</p>
+          </article>
+          <article class="glass-panel hard-card">
+            <div class="glass-specular"></div>
+            <span class="hard-num">02</span>
+            <h3>Correlated Cluster Failures</h3>
+            <p>Underground pipe bursts and localized flooding knock out 10–15 adjacent sensor nodes simultaneously rather than single isolated links.</p>
+          </article>
+          <article class="glass-panel hard-card">
+            <div class="glass-specular"></div>
+            <span class="hard-num">03</span>
+            <h3>Gateway Energy Holes</h3>
+            <p>Relay nodes closest to the 4 ward sinks forward every upstream packet and deplete batteries fastest, severing the whole ward.</p>
+          </article>
+          <article class="glass-panel hard-card">
+            <div class="glass-specular"></div>
+            <span class="hard-num">04</span>
+            <h3>Misleading Health Metrics</h3>
+            <p>High Packet Delivery Ratio (PDR) masks fragile single-bridge bottlenecks right until a single bridge failure partitions a ward.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="content-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">02 · ARCHITECTURE &amp; KEY CHOICE</p>
+          <h2 class="section-title">Core Idea &amp; End-to-End Telemetry Pipeline</h2>
+        </div>
+      </div>
+
+      <div class="glass-panel pipeline-panel">
+        <div class="glass-specular"></div>
+        <div class="pipeline-track" id="pipelineTrack">
+          <button class="pipe-node active" data-stage="sensors">
+            <span class="pipe-icon">💧</span>
+            <strong>Pipe Sensors</strong>
+            <span>300 acoustic nodes</span>
+          </button>
+          <div class="pipe-link"><span>802.15.4</span><i>→</i></div>
+          <button class="pipe-node" data-stage="relays">
+            <span class="pipe-icon">🔀</span>
+            <strong>Mesh Relays</strong>
+            <span>Dual-parent ETX</span>
+          </button>
+          <div class="pipe-link"><span>RPL+ETX</span><i>→</i></div>
+          <button class="pipe-node pipe-node-accent" data-stage="gateway">
+            <span class="pipe-icon">📡</span>
+            <strong>Edge Gateway</strong>
+            <span>4 ward sinks</span>
+          </button>
+          <div class="pipe-link"><span>MQTT/TLS</span><i>→</i></div>
+          <button class="pipe-node" data-stage="store">
+            <span class="pipe-icon">🗄️</span>
+            <strong>State Store</strong>
+            <span>SQLite telemetry</span>
+          </button>
+          <div class="pipe-link"><span>WS API</span><i>→</i></div>
+          <button class="pipe-node" data-stage="console">
+            <span class="pipe-icon">📈</span>
+            <strong>MRI Console</strong>
+            <span>Live health alerts</span>
+          </button>
+        </div>
+
+        <div class="pipeline-detail-bar" id="pipelineDetail">
+          <div>
+            <span class="mono-badge" id="stageProto">IEEE 802.15.4</span>
+            <strong id="stageTitle">Pipe Sensors — 300 Underground Acoustic &amp; Pressure Nodes</strong>
+          </div>
+          <p id="stageDesc">
+            Battery-powered underground sensors wake every 60s to sample water-pipe acoustic pressure anomalies and transmit via 802.15.4 sub-GHz/2.4GHz links toward ward relays, targeting a 12-month lifespan.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-bottom-grid">
+        <div class="glass-panel decision-card">
+          <div class="glass-specular"></div>
+          <span class="panel-label">THE KEY DESIGN DECISION</span>
+          <h3>Dual-Parent Battery-Weighted Gradient Routing</h3>
+          <p>
+            Every node caches one <strong>primary</strong> plus one <strong>standby parent</strong> scored jointly by
+            Expected Transmission Count (ETX) and remaining battery State-of-Charge (SoC). When a parent fades or fails,
+            children perform an instant local failover with zero global flooding.
+          </p>
+          <div class="formula-glass">
+            <code>ParentCost(u) = α · ETX(link) + β · (100 / max(SoC(u), 5)) + Rank(u)</code>
+          </div>
+        </div>
+
+        <div class="glass-panel stack-card">
+          <div class="glass-specular"></div>
+          <span class="panel-label">TOOLS &amp; SIMULATION STACK</span>
+          <ul class="stack-list">
+            <li><span>Simulator</span><strong>Python 3 + SimPy</strong></li>
+            <li><span>Graph Engine</span><strong>NetworkX + SciPy</strong></li>
+            <li><span>Dashboard</span><strong>Streamlit + Plotly (+ Web MRI)</strong></li>
+            <li><span>Transport</span><strong>802.15.4 · RPL+ETX · MQTT/TLS · SQLite · WS</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tradeoffs" class="content-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">03 · TRADE-OFFS &amp; DIFFERENTIATION</p>
+          <h2 class="section-title">Why We Rejected OLSR &amp; What Makes PulseMesh Original</h2>
+        </div>
+      </div>
+
+      <div class="tradeoff-grid">
+        <div class="glass-panel rejected-card">
+          <div class="glass-specular"></div>
+          <span class="panel-label label-danger">APPROACH WE REJECTED</span>
+          <h3>Centralized Link-State Routing (OLSR)</h3>
+          <div class="lost-reasons">
+            <div class="lost-item">
+              <strong>Power Cost</strong>
+              <p>Global topology floods drain coin-cell &amp; underground battery nodes well before the 12-month target.</p>
+            </div>
+            <div class="lost-item">
+              <strong>Fragility</strong>
+              <p>Gateway disconnection stalls all centralized route recalculation across affected wards.</p>
+            </div>
+            <div class="lost-item">
+              <strong>Scale Limit</strong>
+              <p>Full 300-node link-state routing tables exceed 32KB MCU RAM constraints on embedded nodes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel original-card">
+          <div class="glass-specular"></div>
+          <span class="panel-label label-emerald">WHAT IS ORIGINAL IN PULSEMESH</span>
+          <div class="original-feature">
+            <div class="orig-badge">1</div>
+            <div>
+              <h3>Dying-Gasp Pre-Handoff</h3>
+              <p>
+                Fading nodes (<strong>&lt;10% battery</strong>) emit a tiny <strong>4-byte beacon</strong> so child nodes
+                migrate seamlessly to their cached standby parent <em>before</em> blackout occurs.
+              </p>
+            </div>
+          </div>
+          <div class="original-feature">
+            <div class="orig-badge">2</div>
+            <div>
+              <h3>Mesh Resilience Index (MRI)</h3>
+              <p>
+                Combines <strong>PDR</strong>, <strong>Fiedler algebraic connectivity (λ₂)</strong>, and
+                <strong>recovery time</strong> to expose hidden structural bottlenecks before wards partition.
+              </p>
+            </div>
+          </div>
+          <div class="built-on-pill">
+            <strong>Built on:</strong> IETF RPL DODAGs · ETX link metrics · Spectral graph theory
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenarios" class="content-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">04 · REAL-WORLD STRESS TESTING</p>
+          <h2 class="section-title">Scenario &amp; Failure Cases — City Water-Pipe Grid</h2>
+        </div>
+      </div>
+
+      <div class="glass-panel grid-banner">
+        <div class="glass-specular"></div>
+        <span class="banner-icon">🏙️</span>
+        <p>
+          <strong>City Water-Pipe Grid:</strong> 300 underground pressure sensors across 4 wards, 4 edge gateways,
+          60s telemetry, 12-month battery target. Click any scenario below to trigger it directly in the simulator above.
+        </p>
+      </div>
+
+      <div class="glass-panel scenario-table-panel">
+        <div class="glass-specular"></div>
+        <div class="scenario-row scenario-head">
+          <span>What Goes Wrong</span>
+          <span>How You Detect It</span>
+          <span>How PulseMesh Copes</span>
+          <span>Live Test</span>
+        </div>
+        <div class="scenario-row" data-scenario="battery">
+          <strong>Relay battery depletes</strong>
+          <span>Dying-gasp beacon (&lt;10% SoC)</span>
+          <span>Children shift to standby parent with zero packet loss.</span>
+          <button class="glass-btn glass-btn-xs glass-btn-warn trigger-scenario" data-trigger="battery">Simulate →</button>
+        </div>
+        <div class="scenario-row" data-scenario="flood">
+          <strong>Flood kills 15-node cluster</strong>
+          <span>3 missed heartbeats + ETX spike</span>
+          <span>Local gradient repair boosts TX power across gap.</span>
+          <button class="glass-btn glass-btn-xs glass-btn-danger trigger-scenario" data-trigger="flood">Simulate →</button>
+        </div>
+        <div class="scenario-row" data-scenario="bridge">
+          <strong>Bridge node partitions ward</strong>
+          <span>Fiedler λ₂ drops near zero</span>
+          <span>Isolated nodes buffer alerts; console dispatches crew.</span>
+          <button class="glass-btn glass-btn-xs glass-btn-danger trigger-scenario" data-trigger="bridge">Simulate →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="content-section">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">05 &amp; 06 · EXECUTION ROADMAP &amp; TEAM RIFT</p>
+          <h2 class="section-title">24-Hour Build Plan &amp; Team Background</h2>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="glass-panel build-plan-panel">
+          <div class="glass-specular"></div>
+          <span class="panel-label">ROUND 2 EXECUTION ROADMAP</span>
+          <div class="timeline-list">
+            <div class="timeline-item done">
+              <span class="time-pill">0–4h</span>
+              <div><strong>300-node SimPy grid + battery model</strong><span>Owner: Tulasi</span></div>
+            </div>
+            <div class="timeline-item done">
+              <span class="time-pill">4–10h</span>
+              <div><strong>Dual-parent ETX + dying-gasp handoff</strong><span>Owner: Debjani</span></div>
+            </div>
+            <div class="timeline-item done">
+              <span class="time-pill">10–16h</span>
+              <div><strong>MRI scorer (PDR, λ₂) + fault injector</strong><span>Owner: Mansoor</span></div>
+            </div>
+            <div class="timeline-item done">
+              <span class="time-pill">16–22h</span>
+              <div><strong>Streamlit mesh visualizer + RPL baseline</strong><span>Owner: Anmol</span></div>
+            </div>
+            <div class="timeline-item active">
+              <span class="time-pill time-accent">22–24h</span>
+              <div><strong>0–40% node-kill stress test &amp; demo</strong><span>Owner: All</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-side">
+          <div class="glass-panel cuts-panel">
+            <div class="glass-specular"></div>
+            <span class="panel-label">IF TIME RUNS SHORT (SCOPE TRIAGE)</span>
+            <label class="cut-toggle"><input type="checkbox" id="cut1" /> <span><strong>Cut 1:</strong> Geographic ward map overlay</span></label>
+            <label class="cut-toggle"><input type="checkbox" id="cut2" /> <span><strong>Cut 2:</strong> Adaptive RF channel hopping</span></label>
+            <label class="cut-toggle"><input type="checkbox" id="cut3" /> <span><strong>Cut 3:</strong> Historical replay scrubber</span></label>
+            <div class="must-survive-box">
+              <span>MUST SURVIVE FOR DEMO</span>
+              <p>Live node-kill simulation comparing PulseMesh vs standard RPL on MRI.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <article class="glass-panel team-card">
+          <div class="glass-specular"></div>
+          <span class="team-icon">🔌</span>
+          <h3>TULASI POTADAR</h3>
+          <span class="team-meta">1ST YEAR · IEM</span>
+          <p>ESP32 LoRa mesh firmware.</p>
+        </article>
+        <article class="glass-panel team-card">
+          <div class="glass-specular"></div>
+          <span class="team-icon">🕸️</span>
+          <h3>DEBJANI MUKERJEE</h3>
+          <span class="team-meta">1ST YEAR · CSE</span>
+          <p>SimPy network routing engine.</p>
+        </article>
+        <article class="glass-panel team-card">
+          <div class="glass-specular"></div>
+          <span class="team-icon">√x</span>
+          <h3>MOHAMMED MANSOOR</h3>
+          <span class="team-meta">1ST YEAR · AIML</span>
+          <p>Graph analytics in NetworkX.</p>
+        </article>
+        <article class="glass-panel team-card">
+          <div class="glass-specular"></div>
+          <span class="team-icon">🖥️</span>
+          <h3>ANMOL PANDEY</h3>
+          <span class="team-meta">1ST YEAR · ECE</span>
+          <p>Real-time Streamlit dashboards.</p>
+        </article>
+      </div>
+
+      <div class="glass-panel ai-workflow-bar">
+        <div class="glass-specular"></div>
+        <span class="ai-label">AI TOOLS PLANNED</span>
+        <p>
+          <strong>GitHub Copilot</strong> (SimPy boilerplate) ·
+          <strong>Gemini / Claude</strong> (edge-case fault scenarios &amp; unit tests) ·
+          <strong>Cursor</strong> (dashboard refactoring)
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass-footer">
+    <p>PulseMesh · Team RIFT · BMS College of Engineering · Hacker Town IEEE Week 2026 (PS3: Self-Healing Mesh)</p>
+  </footer>
+
+  <script src="sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
